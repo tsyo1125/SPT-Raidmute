@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>RaidMute</AssemblyName>
+    <Version>1.0.0</Version>
     <SPTPath Condition="'$(SPTPath)'==''">C:\SPT</SPTPath>
     <NoWarn>CA1416</NoWarn>
   </PropertyGroup>
