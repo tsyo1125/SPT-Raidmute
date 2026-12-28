@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RaidMute</AssemblyName>
+    <SPTPath Condition="'$(SPTPath)'==''">C:\SPT</SPTPath>
+    <NoWarn>CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(SPTPath)\BepInEx\core\*.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+</Project>
