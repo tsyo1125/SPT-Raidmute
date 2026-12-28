@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RaidMute;
 
-[BepInPlugin("com.tsyo.raidmute", "RaidMute", "1.0.0")]
+[BepInPlugin("com.tsyo.raidmute", "tsyo-RaidMute", "1.0.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
