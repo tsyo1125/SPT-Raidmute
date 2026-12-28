@@ -8,13 +8,13 @@ using UnityEngine;
 
 namespace RaidMute;
 
-[BepInPlugin("local.raidmute", "RaidMute", "1.3.0")]
+[BepInPlugin("local.raidmute", "RaidMute", "1.4.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
     static volatile bool muting;
     static readonly object Gate = new();
-    static readonly ChromeAudio Audio = new();
+    static readonly BrowserAudio Audio = new();
 
     public override void Load()
     {

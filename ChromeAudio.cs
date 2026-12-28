@@ -5,12 +5,15 @@ using System.Runtime.InteropServices;
 
 namespace RaidMute;
 
-// Windows の音量ミキサー上で Chrome だけをミュートする
-class ChromeAudio
+// Windows の音量ミキサー上でブラウザだけをミュートする
+class BrowserAudio
 {
+    static readonly HashSet<string> Names = new(StringComparer.OrdinalIgnoreCase)
+        { "chrome", "msedge", "firefox", "brave", "opera" };
+
     readonly HashSet<string> mutedByUs = new();
 
-    public void Mute() => ForEachChrome((id, vol) =>
+    public void Mute() => ForEachBrowser((id, vol) =>
     {
         if (mutedByUs.Contains(id)) return;
         Check(vol.GetMute(out bool muted));
@@ -18,23 +21,23 @@ class ChromeAudio
         var ctx = Guid.Empty;
         Check(vol.SetMute(true, ref ctx));
         mutedByUs.Add(id);
-        Plugin.Logger.LogInfo("Chrome muted");
+        Plugin.Logger.LogInfo("Browser muted");
     });
 
     public void Restore()
     {
         if (mutedByUs.Count == 0) return;
-        ForEachChrome((id, vol) =>
+        ForEachBrowser((id, vol) =>
         {
             if (!mutedByUs.Contains(id)) return;
             var ctx = Guid.Empty;
             Check(vol.SetMute(false, ref ctx));
         });
         mutedByUs.Clear();
-        Plugin.Logger.LogInfo("Chrome restored");
+        Plugin.Logger.LogInfo("Browsers restored");
     }
 
-    static void ForEachChrome(Action<string, ISimpleAudioVolume> action)
+    void ForEachBrowser(Action<string, ISimpleAudioVolume> action)
     {
         var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumerator();
         Check(enumerator.EnumAudioEndpoints(0 /* 出力 */, 1 /* 有効 */, out var devices));
@@ -50,19 +53,19 @@ class ChromeAudio
             {
                 Check(sessions.GetSession(i, out var session));
                 var control = (IAudioSessionControl2)session;
-                if (control.GetProcessId(out uint pid) < 0 || !IsChrome(pid)) continue;
+                if (control.GetProcessId(out uint pid) < 0 || !IsBrowser(pid)) continue;
                 Check(control.GetSessionInstanceIdentifier(out string id));
                 action(id, (ISimpleAudioVolume)session);
             }
         }
     }
 
-    static bool IsChrome(uint pid)
+    bool IsBrowser(uint pid)
     {
         try
         {
             using var process = Process.GetProcessById((int)pid);
-            return process.ProcessName.Equals("chrome", StringComparison.OrdinalIgnoreCase);
+            return Names.Contains(process.ProcessName);
         }
         catch { return false; }
     }
