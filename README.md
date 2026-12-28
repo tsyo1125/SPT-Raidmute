@@ -1,15 +1,14 @@
-[README.md](https://github.com/user-attachments/files/36926785/README.md)
 # SPT-Raidmute
 
 [日本語](docs/README.ja.md)
 
-RaidMute is an SPT client mod that mutes Google Chrome when your raid starts and unmutes it when the raid is over, so your videos and music don't cover the sounds of the game.
+RaidMute is an SPT client mod that mutes your web browser when your raid starts and unmutes it when the raid is over, so your videos and music don't cover the sounds of the game.
 
 ## Requirements
 
 - SPT 5.0
 - Windows
-- Google Chrome
+- Chrome, Edge, Firefox, Brave and Opera
 
 ## Install
 
@@ -19,7 +18,7 @@ RaidMute is an SPT client mod that mutes Google Chrome when your raid starts and
 
 ## Features
 
-| When                    | Chrome  |
+| When                    | Browser |
 | ----------------------- | ------- |
 | Your raid starts        | Muted   |
 | Your character dies     | Unmuted |
@@ -27,13 +26,13 @@ RaidMute is an SPT client mod that mutes Google Chrome when your raid starts and
 
 - Event driven: no periodic checks during gameplay
 - Ignores the hideout and bot deaths
-- Leaves Chrome alone if you had already muted it
+- Leaves a browser alone if you had already muted it
 
 ## Notes
 
 - The whole browser is muted in the Windows volume mixer, not a single tab
-- If Chrome has not played any sound before the raid starts, sound started mid-raid may not be muted
-- If the game crashes, Chrome may stay muted. Unmute it in the Windows volume mixer
+- If a browser has not played any sound before the raid starts, sound started mid-raid may not be muted
+- If the game crashes, the browser may stay muted. Unmute it in the Windows volume mixer
 
 ## Uninstall
 
