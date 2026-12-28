@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RaidMute;
 
-[BepInPlugin("local.raidmute", "RaidMute", "1.4.0")]
+[BepInPlugin("local.raidmute", "RaidMute", "1.0.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
