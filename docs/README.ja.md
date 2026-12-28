@@ -1,47 +1,53 @@
-# SPT-Raidmute
+# RaidMute
 
-[English](../README.md)
+[English](../README.md) | 日本語
 
-RaidMuteは、レイドに出撃するとWebブラウザをミュートし、レイドが終わると解除するSPTのクライアントMODです。動画や音楽が、ゲームの音をかき消すのを防ぎます。
+SPTのレイドが始まるとブラウザをミュートし、レイドが終わると解除するクライアントMODです。動画や音楽がゲームの音をかき消さなくなります。
 
-## 動作環境
+## 必要環境
 
 - SPT 5.0
 - Windows
-- Chrome、Edge、Firefox、Brave、Opera
+- Chrome、Edge、Firefox、Brave、Operaのいずれか
 
-## 導入
+## インストール
 
-1. ゲームを閉じます
-2. [Releases](https://github.com/tsyo1125/SPT-Raidmute/releases)からzipをダウンロードします
-3. SPTフォルダ（`EscapeFromTarkov.exe`がある場所）に展開します
+1. ゲームを終了します
+2. [Releases](https://github.com/tsyo1125/SPT-Raidmute/releases) からzipをダウンロードします
+3. 解凍して `RaidMute.dll` をSPTフォルダ（`EscapeFromTarkov.exe` があるフォルダ）の `BepInEx\plugins\` にコピーします
 
-## 機能
+## 仕様
 
-| タイミング       | ブラウザ   |
-| ---------------- | ---------- |
-| 出撃             | ミュート   |
-| 操作キャラの死亡 | 解除       |
-| 脱出・途中離脱   | 解除       |
+| タイミング | ブラウザ |
+| --- | --- |
+| 出撃 | ミュート |
+| 操作キャラの死亡 | 解除 |
+| 脱出・途中離脱 | 解除 |
+| ゲーム終了 | 解除 |
 
-- イベント方式：プレイ中に定期的な確認をしません
-- 隠れ家とBotの死亡には反応しません
+- イベント方式で、プレイ中の定期確認はありません
+- 隠れ家とボットの死亡は無視します
 - 事前にミュートしていたブラウザには手を加えません
 
-## 注意
+## 注意事項
 
-- タブ単位ではなく、Windowsの音量ミキサーでブラウザ全体をミュートします
-- 出撃前に一度も音を出していないブラウザは、レイド中に再生を始めてもミュートされないことがあります
-- ゲームが強制終了すると、ミュートが残ることがあります。音量ミキサーから解除してください
+- ミュートされるのはタブ単位ではなく、Windowsの音量ミキサー上のブラウザ全体です
+- 出撃時に音声セッションがないブラウザは、レイド中に再生を始めてもミュートされないことがあります
+- ゲームが強制終了するとミュートが残ることがあります。その場合はWindowsの音量ミキサーで解除してください
 
 ## アンインストール
 
-`BepInEx\plugins\RaidMute.dll`を削除します。
+`BepInEx\plugins\RaidMute.dll` を削除してください。
 
-## AIの使用について
+## ソースからビルド
 
-このMODは、コードとこのREADMEを含め、AI（AnthropicのClaude）を使って作成しました。
+- .NET SDKが必要です
+- `build.bat` を実行し、聞かれたらSPTフォルダを入力してください。ビルド後、`RaidMute.dll` が `BepInEx\plugins\` にコピーされます
+
+## AI開示
+
+このMODは、コードとREADMEを含め、AI（AnthropicのClaude）の助けを借りて作成しました。
 
 ## ライセンス
 
-[LICENSE](../LICENSE)を参照してください。
+MIT License。[LICENSE](../LICENSE) を参照してください。

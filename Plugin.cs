@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RaidMute;
 
-[BepInPlugin("local.raidmute", "RaidMute", "1.0.0")]
+[BepInPlugin("com.tsyo.raidmute", "RaidMute", "1.0.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
@@ -19,7 +19,7 @@ public class Plugin : BasePlugin
     public override void Load()
     {
         Logger = Log;
-        var harmony = new Harmony("local.raidmute");
+        var harmony = new Harmony("com.tsyo.raidmute");
         Hook(harmony, typeof(EFT.GameWorld), "OnGameStarted", nameof(Spawned)); // 出撃
         Hook(harmony, typeof(EFT.Player), "OnDead", nameof(Dead));              // 死亡
         Hook(harmony, typeof(EFT.GameWorld), "Dispose", nameof(Ended));          // 脱出・離脱

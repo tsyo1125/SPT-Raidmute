@@ -27,13 +27,16 @@ class BrowserAudio
     public void Restore()
     {
         if (mutedByUs.Count == 0) return;
+        var restored = new HashSet<string>();
         ForEachBrowser((id, vol) =>
         {
             if (!mutedByUs.Contains(id)) return;
             var ctx = Guid.Empty;
             Check(vol.SetMute(false, ref ctx));
+            restored.Add(id);
         });
-        mutedByUs.Clear();
+        // 解除できたものだけ忘れる。失敗・未発見のものは次回（レイド終了・ゲーム終了）に再試行する
+        mutedByUs.ExceptWith(restored);
         Plugin.Logger.LogInfo("Browsers restored");
     }
 
@@ -44,19 +47,28 @@ class BrowserAudio
         Check(devices.GetCount(out uint deviceCount));
         for (uint d = 0; d < deviceCount; d++)
         {
-            Check(devices.Item(d, out var device));
-            var iid = typeof(IAudioSessionManager2).GUID;
-            Check(device.Activate(ref iid, 23, IntPtr.Zero, out var obj));
-            Check(((IAudioSessionManager2)obj).GetSessionEnumerator(out var sessions));
-            Check(sessions.GetCount(out int count));
-            for (int i = 0; i < count; i++)
+            // 1台のデバイスや1つのセッションで失敗しても、残りは処理する
+            try
             {
-                Check(sessions.GetSession(i, out var session));
-                var control = (IAudioSessionControl2)session;
-                if (control.GetProcessId(out uint pid) < 0 || !IsBrowser(pid)) continue;
-                Check(control.GetSessionInstanceIdentifier(out string id));
-                action(id, (ISimpleAudioVolume)session);
+                Check(devices.Item(d, out var device));
+                var iid = typeof(IAudioSessionManager2).GUID;
+                Check(device.Activate(ref iid, 23, IntPtr.Zero, out var obj));
+                Check(((IAudioSessionManager2)obj).GetSessionEnumerator(out var sessions));
+                Check(sessions.GetCount(out int count));
+                for (int i = 0; i < count; i++)
+                {
+                    try
+                    {
+                        Check(sessions.GetSession(i, out var session));
+                        var control = (IAudioSessionControl2)session;
+                        if (control.GetProcessId(out uint pid) < 0 || !IsBrowser(pid)) continue;
+                        Check(control.GetSessionInstanceIdentifier(out string id));
+                        action(id, (ISimpleAudioVolume)session);
+                    }
+                    catch (Exception e) { Plugin.Logger.LogError(e); }
+                }
             }
+            catch (Exception e) { Plugin.Logger.LogError(e); }
         }
     }
 
